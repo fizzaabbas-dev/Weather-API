@@ -12,22 +12,19 @@ function getWeather() {
     })
     .then((data) => {
       const divRef = document.querySelector("#weather");
-       console.log(data);
-    //   divRef.innerHTML = `Weather is ${data.current.temp_c}°C`;
+      console.log(data);
+      // divRef.innerHTML = `Weather is ${data.current.temp_c}°C`;
       console.log(data.current.temp_c);
-    //   divRef.innerHTML = `
-    //   <div>
-    //    <h1>Tempearature: ${data.current.temp_c}</h1>
-    //   <h3> Feels like: ${data.current.feelslike_c}</h3>
-    //    <p>Wind Speed: ${data.current.wind_kph}</p>
-    //    </div> `
-    divRef.innerHTML = `
+
+      divRef.innerHTML = `
 <div>
-    <h1>Tempearature: ${data.current.temp_c}°C</h1>
-    <h3>Feels like: ${data.current.feelslike_c}°C</h3>
-    <p>Wind Speed: ${data.current.wind_kph} kph</p>
-    
+    <h1>Temperature: ${data.current.temp_c}°C</h1>
+    <h3>Feels Like: ${data.current.feelslike_c}°C</h3>
+    <h3>Heat Index: ${data.current.heatindex_c}°C</h3>
     <p>Humidity: ${data.current.humidity}%</p>
+    <p>Dew Point: ${data.current.dewpoint_c}°C</p>
+    <p>Wind Speed: ${data.current.wind_kph} kph</p>
+    <p>Barometric Pressure: ${data.current.pressure_mb} mb</p>
     <p>UV Index: ${data.current.uv}</p>
     <p>Precipitation: ${data.current.precip_mm} mm</p>
 </div>
